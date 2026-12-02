@@ -6,7 +6,7 @@ on:
       channel:
         description: Snap channel to close
         type: string
-        required: true
+        default: ''
       name:
         description: Snap name; defaults to the caller repository name
         type: string
@@ -34,6 +34,6 @@ jobs:
       continue-on-error: ${{ inputs.continue-on-error }}
       with:
         name: ${{ inputs.name }}
-        channel: ${{ inputs.channel }}
+        channel: ${{ inputs.channel || format('edge/pr-{0}', github.event.number) }}
         snapcraft-channel: ${{ inputs.snapcraft-channel }}
         snapcraft-token: ${{ secrets.snapcraft-token }}

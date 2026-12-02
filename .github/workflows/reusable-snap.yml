@@ -32,10 +32,6 @@ on:
         description: Bash commands to run after checkout and before building
         type: string
         default: ''
-      test:
-        description: Bash commands to run after building, with SNAP_PATH and SNAP_NAME set
-        type: string
-        default: ''
       snapcraft-channel:
         type: string
         default: stable
@@ -51,22 +47,25 @@ on:
       publish:
         description: Whether to publish; callers must restrict this to trusted events
         type: boolean
-        default: false
+        default: true
       publish-channel:
         type: string
         default: ''
       upload-artifact:
         type: boolean
-        default: false
+        default: true
     secrets:
       snapcraft-token:
         required: false
       launchpad-credentials:
         required: false
     outputs:
-      snap-name:
-        description: Filename of the built snap
-        value: ${{ jobs.build.outputs.snap-name }}
+      artifact-name:
+        description: Filename of the uploaded artifact
+        value: ${{ jobs.build.outputs.artifact-name }}
+      revision:
+        description: Revision uploaded to the Snap Store
+        value: ${{ jobs.build.outputs.revision }}
 
 permissions: {}
 
@@ -82,7 +81,8 @@ jobs:
     permissions:
       contents: read
     outputs:
-      snap-name: ${{ steps.build-snap.outputs.snap-name }}
+      artifact-name: ${{ steps.build-snap.outputs.snap-name }}
+      revision: ${{ steps.publish-snap.outputs.revision }}
     steps:
     - name: Check out code
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -108,7 +108,7 @@ jobs:
         echo "::error::Remote builds require launchpad-accept-public-upload: true"
         exit 1
 
-    - name: Build and publish the snap
+    - name: Build the snap
       id: build-snap
       uses: canonical/actions/build-snap@78e8dd5f693653767f2c60c4a6a421a1ebed35af # release @ 2025.06.05
       with:
@@ -116,23 +116,26 @@ jobs:
         snapcraft-channel: ${{ inputs.snapcraft-channel }}
         review: ${{ inputs.review }}
         review-opts: ${{ inputs.review-opts }}
-        snapcraft-token: ${{ secrets.snapcraft-token }}
         launchpad-credentials: ${{ secrets.launchpad-credentials }}
         launchpad-accept-public-upload: ${{ inputs.launchpad-accept-public-upload }}
-        publish: ${{ inputs.publish }}
-        publish-channel: ${{ inputs.publish-channel }}
 
-    - name: Test snap
-      if: inputs.test != ''
+    - name: Publish snap
+      id: publish-snap
+      if: ${{ inputs.publish && github.event_name == 'pull_request' && github.repository == github.event.pull_request.head.repo.full_name }}
       env:
-        TEST: ${{ inputs.test }}
-        SNAP_ARCHITECTURE: ${{ inputs.architecture }}
+        SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.snapcraft-token }}
         SNAP_PATH: ${{ steps.build-snap.outputs.snap-path }}
-        SNAP_NAME: ${{ steps.build-snap.outputs.snap-name }}
-      run: bash -eo pipefail -c "$TEST"
+        PUBLISH_CHANNEL: ${{ inputs.publish-channel || format('edge/pr-{0}', github.event.number) }}
+      run: |
+        output="$(snapcraft upload "$SNAP_PATH" --release "$PUBLISH_CHANNEL")"
+        printf '%s\n' "$output"
+        revision="$(sed -nE 's/.*Revision ([0-9]+).*/\1/p' <<<"$output" | head -n1)"
+        if [ -n "$revision" ]; then
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Store snap as artifact
-      if: inputs.upload-artifact
+      if: ${{ always() && steps.build-snap.outcome == 'success' && (inputs.upload-artifact || steps.publish-snap.outcome == 'failure') }}
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
       with:
         name: ${{ steps.build-snap.outputs.snap-name }}

@@ -25,7 +25,6 @@ jobs:
       prepare: |
         sed -i 's@mir-team/release@mir-team/dev@' snap/snapcraft.yaml
         sed -i 's@rev-list --count@rev-parse --short@' snap/snapcraft.yaml
-      publish: ${{ github.event_name == 'pull_request' && github.repository == github.event.pull_request.head.repo.full_name }}
       publish-channel: 26/edge/pr${{ github.event.number }}
     secrets:
       snapcraft-token: ${{ secrets.SNAPCRAFT_TOKEN }}
