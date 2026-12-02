@@ -8,7 +8,9 @@ myst:
 
 # Run Ubuntu Frame in your desktop environment
 
-This is how to run `ubuntu-frame` as an application window within your Linux desktop environment. For having Ubuntu Frame take over the whole display as you normally would for deployment, see the `daemon` configuration option in {ref}`the reference <ubuntu-frame-configuration-options>`.
+This is how to run `ubuntu-frame` as an application window within your Linux desktop environment.
+For having Ubuntu Frame take over the whole display as you normally would for deployment,
+see the `daemon` configuration option in {ref}`the reference <ubuntu-frame-configuration-options>`.
 
 ## Running on your desktop
 
@@ -27,7 +29,8 @@ snap install ubuntu-frame
 
 ### Running as the current user
 
-This will allow you to test applications you intend to use with `ubuntu-frame` without first packaging them as a snap or dealing with the complications of running as `daemons` under snapcraft.
+This will allow you to test applications you intend to use with `ubuntu-frame` without first packaging them as a snap or dealing with the
+complications of running as `daemons` under snapcraft.
 
 This is as easy as running:
 
@@ -49,7 +52,8 @@ $ ls $XDG_RUNTIME_DIR/wayland*
 /run/user/1000/wayland-0.lock  /run/user/1000/wayland-99.lock
 ```
 
-This what happens on a Wayland based desktop _(we suggest `wayland-99` to avoid clashing with your desktop session's `wayland-0`)_. On an Xorg based desktop you'll only see the `wayland-99*` files.
+This what happens on a Wayland based desktop _(we suggest `wayland-99` to avoid clashing with your desktop session's `wayland-0`)_.
+On an Xorg based desktop you'll only see the `wayland-99*` files.
 
 You can connect any Wayland supporting application (for example, one you are developing) using the `WAYLAND_DISPLAY` environment variable:
 
@@ -57,7 +61,8 @@ You can connect any Wayland supporting application (for example, one you are dev
 WAYLAND_DISPLAY=wayland-99 gnome-system-monitor
 ```
 
-You can supply also configuration options (see {ref}`the reference <ubuntu-frame-configuration-options>`) on the commandline. For example, for testing multiple displays:
+You can supply also configuration options (see {ref}`the reference <ubuntu-frame-configuration-options>`) on the commandline.
+For example, for testing multiple displays:
 
 ```bash
 WAYLAND_DISPLAY=wayland-99 ubuntu-frame --x11-output 800x600:800x600
@@ -65,7 +70,8 @@ WAYLAND_DISPLAY=wayland-99 ubuntu-frame --x11-output 800x600:800x600
 
 ### Running as root
 
-This will create a "Mir on X" window on your desktop and a Wayland socket that root processes (such as `daemons`) can connect to. This is useful for testing the snap packaging of applications you plan to use with `ubuntu-frame`.
+This will create a "Mir on X" window on your desktop and a Wayland socket that root processes (such as `daemons`) can connect to.
+This is useful for testing the snap packaging of applications you plan to use with `ubuntu-frame`.
 
 Running as root is complicated as desktops should normally reject connections from other users (even root).
 To get this to work reliably create a script that automates the necessary logic:

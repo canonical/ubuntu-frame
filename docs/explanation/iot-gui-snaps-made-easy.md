@@ -8,23 +8,35 @@ myst:
 
 # IoT GUI snaps made easy
 
-The following assumes some familiarity with using snapcraft to package snaps, and concentrates on the specifics of snapping graphical snap intended to work with, for example, the `ubuntu-frame` snap on Ubuntu Core.
+The following assumes some familiarity with using snapcraft to package snaps,
+and concentrates on the specifics of snapping graphical snap intended to work with, for example, the `ubuntu-frame` snap on Ubuntu Core.
 
-This is a peek "under the hood" of the `iot-example-graphical-snap` examples. If you are looking for a "how to" about packaging an IoT GUI based on a common graphics toolkit then you should look at the " Packaging applications as IoT GUIs section of {ref}`Ubuntu Frame How-to Guides <how-to-index>`.
+This is a peek "under the hood" of the `iot-example-graphical-snap` examples.
+If you are looking for a "how to" about packaging an IoT GUI based on a common graphics toolkit then you should look at the " Packaging applications
+as IoT GUIs section of {ref}`Ubuntu Frame How-to Guides <how-to-index>`.
 
 ## IoT GUIs
 
-Essentially IoT GUI snaps are Wayland applications packaged as a snap. Compared with running applications on a desktop, these do not care about integration with desktop themes and are expected to run as single fullscreen applications.
+Essentially IoT GUI snaps are Wayland applications packaged as a snap.
+Compared with running applications on a desktop,
+these do not care about integration with desktop themes and are expected to run as single fullscreen applications.
 
-There are various types of application that fall into this category. As well as bespoke "kiosks" e.g. [wpe-webkit](https://snapcraft.io/wpe-webkit-mir-kiosk), there are also things that might be embedded e.g. [Kodi](https://snapcraft.io/mir-kiosk-kodi) and games e.g. [scummvm](https://snapcraft.io/mir-kiosk-scummvm).
+There are various types of application that fall into this category.
+As well as bespoke "kiosks" e.g. [wpe-webkit](https://snapcraft.io/wpe-webkit-mir-kiosk),
+there are also things that might be embedded e.g. [Kodi](https://snapcraft.io/mir-kiosk-kodi) and games e.g.
+[scummvm](https://snapcraft.io/mir-kiosk-scummvm).
 
 ## Dancing with Wayland, dancing with daemons
 
-The [iot-example-graphical-snap](https://github.com/canonical/iot-example-graphical-snap) repository incorporates the experience gained writing a number of snaps to work with Ubuntu Frame and simplified the process. The result of this is a simple approach to snapping an IoT GUI.
+The [iot-example-graphical-snap](https://github.com/canonical/iot-example-graphical-snap) repository incorporates the experience gained writing a
+number of snaps to work with Ubuntu Frame and simplified the process.
+The result of this is a simple approach to snapping an IoT GUI.
 
 ### The "wayland interface dance"
 
-Snaps use "interfaces" to access capabilities of the system and one of these is the `wayland` interface. Snaps have their own `$XDG_RUNTIME_DIR` but Wayland expects to use a file in this location to connect to the server. As a result, every Wayland based snap needs logic to make this work.
+Snaps use "interfaces" to access capabilities of the system and one of these is the `wayland` interface.
+Snaps have their own `$XDG_RUNTIME_DIR` but Wayland expects to use a file in this location to connect to the server.
+As a result, every Wayland based snap needs logic to make this work.
 
 After writing this logic a few times, we extracted it into a `wayland-launch` helper script:
 
@@ -80,9 +92,11 @@ This "dance" (by design) works equally well on Ubuntu Core, running as a daemon 
 
 ### The "daemon dance"
 
-There is a difference between the way that snaps are run on Ubuntu Core and on Classic systems. On Ubuntu Core, snaps are expected to start automatically as daemons, on a Classic system they are started by the user.
+There is a difference between the way that snaps are run on Ubuntu Core and on Classic systems.
+On Ubuntu Core, snaps are expected to start automatically as daemons, on a Classic system they are started by the user.
 
-To accommodate this I've introduced a `daemon` snap option, and on installation I set this according to the type of system. (Like other options this can then be changed using `snap set`.)
+To accommodate this I've introduced a `daemon` snap option, and on installation I set this according to the type of system.
+(Like other options this can then be changed using `snap set`.)
 
 This option is used by the `configure` hook (another script):
 
@@ -109,11 +123,13 @@ case "$daemon" in
 esac
 ```
 
-The effect of this is that the snap will be disabled when `daemon=false` and enabled when `daemon=true`. This default is set in the `install` and `post-refresh` hooks.
+The effect of this is that the snap will be disabled when `daemon=false` and enabled when `daemon=true`.
+This default is set in the `install` and `post-refresh` hooks.
 
 ## The end result
 
-If you build a snap based on the `iot-example-graphical-snap` examples it will have all the basics needed to work with Ubuntu Frame. (It will probably also run on a Wayland desktop, but that isn't the point.)
+If you build a snap based on the `iot-example-graphical-snap` examples it will have all the basics needed to work with Ubuntu Frame.
+(It will probably also run on a Wayland desktop, but that isn't the point.)
 
 Here some examples that use these techniques:
 

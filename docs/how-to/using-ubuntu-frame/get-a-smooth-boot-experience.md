@@ -14,7 +14,8 @@ ______________________________________________________________________
 
 ## Enabling the boot splash
 
-This guide assumes that you enable the boot splash in your Ubuntu Core image, so head on to [the relevant documentation](https://ubuntu.com/core/docs/splash-screen) if you didn't, yet.
+This guide assumes that you enable the boot splash in your Ubuntu Core image,
+so head on to [the relevant documentation](https://ubuntu.com/core/docs/splash-screen) if you didn't, yet.
 
 ## Installing Ubuntu Frame
 
@@ -32,9 +33,11 @@ sudo snap install wpe-webkit-mir-kiosk
 
 ## Modifying service dependencies and configuration
 
-By default, Plymouth (the daemon responsible for the splash screen) quits at the end of the boot process. We need to prevent that, but make it release the GPU resources so that Frame can take over.
+By default, Plymouth (the daemon responsible for the splash screen) quits at the end of the boot process.
+We need to prevent that, but make it release the GPU resources so that Frame can take over.
 
-To do this, we'll add the following changes to the Ubuntu Frame daemon service, either via `sudo systemctl edit snap.ubuntu-frame.daemon.service` or just dropping these lines into the file:
+To do this, we'll add the following changes to the Ubuntu Frame daemon service,
+either via `sudo systemctl edit snap.ubuntu-frame.daemon.service` or just dropping these lines into the file:
 
 ```ini
 # /etc/systemd/system/snap.ubuntu-frame.daemon.service.d/override.conf
@@ -58,11 +61,13 @@ vt=1
 "
 ```
 
-If you have other configuration, just amend it to include the above values. You can reboot now and see that the first frame drawn is that of the application.
+If you have other configuration, just amend it to include the above values.
+You can reboot now and see that the first frame drawn is that of the application.
 
 ## Embedding in an image
 
-Refer to the relevant documentation for how to {ref}`configure Frame <configuring-ubuntu-frame-through-a-gadget-snap>` and then {doc}`core:how-to-guides/image-creation/index`, but here are the snippets specific to this solution:
+Refer to the relevant documentation for how to {ref}`configure Frame <configuring-ubuntu-frame-through-a-gadget-snap>` and then
+{doc}`core:how-to-guides/image-creation/index`, but here are the snippets specific to this solution:
 
 - The required configuration in the gadget snap:
 
@@ -75,7 +80,8 @@ Refer to the relevant documentation for how to {ref}`configure Frame <configurin
         wallpaper=false
   ```
 
-- One way to include the necessary service changes is by {doc}`including cloud-init configuration <core:reference/gadget-snap-format>` in the gadget snap:
+- One way to include the necessary service changes is by {doc}`including cloud-init configuration <core:reference/gadget-snap-format>` in the gadget
+  snap:
 
   ```
   # cloud.conf
@@ -98,4 +104,5 @@ Refer to the relevant documentation for how to {ref}`configure Frame <configurin
 
 ## Display configuration
 
-If you configure Ubuntu Frame with a non-default display resolution, you'll see the display re-configure between the splash and Frame. You'll have to modify the boot loader resolution to avoid that, but that's out of scope for this document.
+If you configure Ubuntu Frame with a non-default display resolution, you'll see the display re-configure between the splash and Frame.
+You'll have to modify the boot loader resolution to avoid that, but that's out of scope for this document.

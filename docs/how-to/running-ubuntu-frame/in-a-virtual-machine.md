@@ -20,7 +20,8 @@ sudo snap connect qemu-virgil:kvm
 qemu-virgil --version
 ```
 
-We also download an Ubuntu Core image from [https://cdimage.ubuntu.com/ubuntu-core/26/stable/current/](https://cdimage.ubuntu.com/ubuntu-core/26/stable/current/)
+We also download an Ubuntu Core image from
+[https://cdimage.ubuntu.com/ubuntu-core/26/stable/current/](https://cdimage.ubuntu.com/ubuntu-core/26/stable/current/)
 
 Now, uncompress the image and move it to a convenient location:
 
@@ -34,7 +35,8 @@ $ qemu-virgil -enable-kvm -m 512 -device virtio-vga,virgl=on\
  ~/snap/qemu-virgil/common/ubuntu-core-26-amd64.img
 ```
 
-This will create a QEMU window on your desktop and you need to follow through the prompts to initialize the VM with your Launchpad account. (If you don’t have a Launchpad account, get one and set up a public SSH key.)
+This will create a QEMU window on your desktop and you need to follow through the prompts to initialize the VM with your Launchpad account.
+(If you don’t have a Launchpad account, get one and set up a public SSH key.)
 
 Connect to the VP using ssh from a terminal window (ignore the address shown in the QEMU window and use the port set in the above command):
 
@@ -44,13 +46,16 @@ ssh -p 10022 <your‑user>@localhost
 
 ## Install Ubuntu Frame
 
-You should now have a command prompt reading something like `<your‑user>@localhost:~$`. Now install Ubuntu Frame with the following command:
+You should now have a command prompt reading something like `<your‑user>@localhost:~$`.
+Now install Ubuntu Frame with the following command:
 
 ```
 snap install ubuntu-frame
 ```
 
-Once the installation completes the QEMU window should show a graduated grey screen. This is the default Ubuntu Frame wallpaper. This can be changed using the “config” snap configuration option:
+Once the installation completes the QEMU window should show a graduated grey screen.
+This is the default Ubuntu Frame wallpaper.
+This can be changed using the “config” snap configuration option:
 
 ```
 $ snap set ubuntu-frame config="
@@ -59,7 +64,9 @@ wallpaper-bottom=0xdd4814
 "
 ```
 
-The `wallpaper-top` and `wallpaper-bottom` are RGB values. There are a lot of configuration options to control Ubuntu Frame, but they are all set using `config` and `display` (more details in {ref}`the reference <ubuntu-frame-configuration-options>`).
+The `wallpaper-top` and `wallpaper-bottom` are RGB values.
+There are a lot of configuration options to control Ubuntu Frame,
+but they are all set using `config` and `display` (more details in {ref}`the reference <ubuntu-frame-configuration-options>`).
 
 ## Install a web kiosk
 
@@ -81,4 +88,5 @@ This will show the Mir Server website.
 
 ## Next steps
 
-For more detail about running and configuring Ubuntu Frame, and for resources to help build your own snaps to work with it see {ref}`the reference <ubuntu-frame-configuration-options>`.
+For more detail about running and configuring Ubuntu Frame,
+and for resources to help build your own snaps to work with it see {ref}`the reference <ubuntu-frame-configuration-options>`.
