@@ -8,17 +8,20 @@ myst:
 
 # Security
 
-This document aims to explain a number of aspects of security in the context of the Ubuntu Frame snap ecosystem (Frame itself, [ubuntu-frame-osk](https://snapcraft.io/ubuntu-frame-osk) and [ubuntu-frame-vnc](https://snapcraft.io/ubuntu-frame-vnc)).
+This document aims to explain a number of aspects of security in the context of the Ubuntu Frame snap ecosystem (Frame itself,
+[ubuntu-frame-osk](https://snapcraft.io/ubuntu-frame-osk) and [ubuntu-frame-vnc](https://snapcraft.io/ubuntu-frame-vnc)).
 
 ______________________________________________________________________
 
 ## Threat model
 
-We ran threat modeling for Mir itself (the [display server library](https://mir-server.io/) underpinning Frame) based on this snap stack, and maintain that documented there: {doc}`Mir Security documentation <mir:explanation/security>`.
+We ran threat modeling for Mir itself (the [display server library](https://mir-server.io/) underpinning Frame) based on this snap stack,
+and maintain that documented there: {doc}`Mir Security documentation <mir:explanation/security>`.
 
 ## Security event logging
 
-The following events will be logged to standard error in [the OWASP JSON format](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Logging_Vocabulary_Cheat_Sheet.md#format):
+The following events will be logged to standard error in
+[the OWASP JSON format](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Logging_Vocabulary_Cheat_Sheet.md#format):
 
 - `sys_startup` on startup:
   ```json
@@ -37,9 +40,13 @@ This functionality comes from Mir's {ref}`mir:security-event-logging`.
 
 ## Cryptography
 
-There is no cryptography used in Frame itself or the On-Screen Keyboard snap. No direct dependency on en/decryption, hashing or digital signatures.
+There is no cryptography used in Frame itself or the On-Screen Keyboard snap.
+No direct dependency on en/decryption, hashing or digital signatures.
 
-The VNC snap is built on top of [wayvnc](https://github.com/any1/wayvnc), which has cryptographic features (password authentication, transport encryption) and that is handled through [gnutls](https://gnutls.org/) as [packaged and maintained in Ubuntu](https://packages.ubuntu.com/source/gnutls28). See {ref}`remote access documentation <how-to-use-remote-assistance#remote-access>` for more information.
+The VNC snap is built on top of [wayvnc](https://github.com/any1/wayvnc), which has cryptographic features (password authentication,
+transport encryption) and that is handled through [gnutls](https://gnutls.org/) as
+[packaged and maintained in Ubuntu](https://packages.ubuntu.com/source/gnutls28).
+See {ref}`remote access documentation <how-to-use-remote-assistance#remote-access>` for more information.
 
 ## Hardening
 
@@ -61,9 +68,11 @@ Refer to {ref}`snapcraft:explanation-interfaces` and {ref}`Frame snap interfaces
 
 ### Wayland extensions
 
-Avoid adding extensions to the ones allowed by `add-wayland-extensions`, as some of them may allow clients reading the screen contents or input events.
+Avoid adding extensions to the ones allowed by `add-wayland-extensions`,
+as some of them may allow clients reading the screen contents or input events.
 
-Refer to {ref}`Frame configuration reference <ubuntu-frame-configuration-options>` and the [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols/) repository for more information.
+Refer to {ref}`Frame configuration reference <ubuntu-frame-configuration-options>` and the
+[wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols/) repository for more information.
 
 ### VNC authentication
 

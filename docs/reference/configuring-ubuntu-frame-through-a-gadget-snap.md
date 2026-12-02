@@ -8,7 +8,8 @@ myst:
 
 # Configuring Ubuntu Frame through a gadget snap
 
-The {ref}`snapcraft documentation <snap:reference-development-yaml-schemas-the-gadget-snap>` describes gadget snaps in detail. The only additional thing we'll show here is an example showing how to set the configuration options of `ubuntu-frame`:
+The {ref}`snapcraft documentation <snap:reference-development-yaml-schemas-the-gadget-snap>` describes gadget snaps in detail.
+The only additional thing we'll show here is an example showing how to set the configuration options of `ubuntu-frame`:
 
 ```yaml
 defaults:

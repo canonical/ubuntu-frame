@@ -17,7 +17,8 @@ This page lists notable changes in Ubuntu Frame releases.
 
 ## Release versioning
 
-Ubuntu Frame releases are identified by the commit count for the snap source definition. Each entry also lists the Mir version included in that snap.
+Ubuntu Frame releases are identified by the commit count for the snap source definition.
+Each entry also lists the Mir version included in that snap.
 
 | Identifier        | Example               | Signifies                                             |
 | ----------------- | --------------------- | ----------------------------------------------------- |

@@ -14,17 +14,21 @@ ______________________________________________________________________
 
 Ubuntu Frame is a snap designed to provide a graphical shell on Linux based devices for a single application.
 
-We recommend Ubuntu Core for a lot of purposes, but you should be able to use Ubuntu Frame on any Linux system with snapd installed and with "suitable graphics".
+We recommend Ubuntu Core for a lot of purposes,
+but you should be able to use Ubuntu Frame on any Linux system with snapd installed and with "suitable graphics".
 
 ## Suitable graphics
 
-Ubuntu Frame is based on Mir which {ref}`supports a range of graphics options <mir:exp-mir-graphics-support>`. The current iteration of Ubuntu Frame does not support all of these, just "gbm-kms".
+Ubuntu Frame is based on Mir which {ref}`supports a range of graphics options <mir:exp-mir-graphics-support>`.
+The current iteration of Ubuntu Frame does not support all of these, just "gbm-kms".
 
-In general, this means that Ubuntu Frame can work with any driver providing KMS, `libgbm` and an EGL supporting [EGL_WL_bind_wayland_display ](https://registry.khronos.org/EGL/extensions/WL/EGL_WL_bind_wayland_display.txt).
+In general, this means that Ubuntu Frame can work with any driver providing KMS,
+`libgbm` and an EGL supporting [EGL_WL_bind_wayland_display ](https://registry.khronos.org/EGL/extensions/WL/EGL_WL_bind_wayland_display.txt).
 
 ### Default graphics
 
-A default installation of Ubuntu Frame will install the open-source Mesa drivers (via the `mesa-2604` snap). Mesa provides gbm-kms support across a wide range of hardware.
+A default installation of Ubuntu Frame will install the open-source Mesa drivers (via the `mesa-2604` snap).
+Mesa provides gbm-kms support across a wide range of hardware.
 
 ### Bespoke graphics
 
@@ -34,9 +38,11 @@ We've done some "proof of concept" work with non-mesa drivers, but we are not cu
 
 ### Software graphics
 
-Strictly speaking Ubuntu Frame itself does not require hardware graphics. Mir will use hardware graphics if available, but will “fall back” to software rendering.
+Strictly speaking Ubuntu Frame itself does not require hardware graphics.
+Mir will use hardware graphics if available, but will “fall back” to software rendering.
 
-However, for most applications on the typical IoT devices that Ubuntu Frame targets hardware graphics will be needed to achieve acceptable performance.
+However,
+for most applications on the typical IoT devices that Ubuntu Frame targets hardware graphics will be needed to achieve acceptable performance.
 
 ## Reference platforms
 
@@ -63,13 +69,16 @@ ______________________________________________________________________
 
 **Notes on Ubuntu Server**
 
-Ubuntu Frame fails to start when run on Ubuntu Server 21.10 in a default configuration. This can be fixed by changing the kernel device tree overlay to one with `kms`
+Ubuntu Frame fails to start when run on Ubuntu Server 21.10 in a default configuration.
+This can be fixed by changing the kernel device tree overlay to one with `kms`
 
 *Note on Raspberry Pi 3 with Ubuntu Server 21.10*
 
 Ref. [issue #39](https://github.com/canonical/ubuntu-frame/issues/39):
 
-> In [Impish Release notes](https://discourse.ubuntu.com/t/impish-indri-release-notes/21951) I've followed the suggestion to change the `dtoverlay` setting in `config.txt` ... In `config.txt` I found `dtoverlay=dwc2` and changed it to `dtoverlay=vc4-fkms-v3d`, and now it displays.
+> In [Impish Release notes](https://discourse.ubuntu.com/t/impish-indri-release-notes/21951) I've followed the suggestion to change the `dtoverlay`
+> setting in `config.txt` ...
+> In `config.txt` I found `dtoverlay=dwc2` and changed it to `dtoverlay=vc4-fkms-v3d`, and now it displays.
 
 *Note on Raspberry Pi 4 with Ubuntu Server 22.04*
 

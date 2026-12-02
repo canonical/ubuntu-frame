@@ -8,13 +8,15 @@ myst:
 
 # How-to guides
 
-The How-to guides in this section give directions on how to achieve your goals when using Ubuntu Frame. These How-to guides are more useful when you are familiar with Ubuntu Frame and seek to achieve specific tasks.
+The How-to guides in this section give directions on how to achieve your goals when using Ubuntu Frame.
+These How-to guides are more useful when you are familiar with Ubuntu Frame and seek to achieve specific tasks.
 
 ## Running Ubuntu Frame
 
 The first step is to get Ubuntu Frame running:
 
-- Test in your {ref}`<Desktop Environment <run-ubuntu-frame-in-your-desktop-environment>` or a {ref}`Virtual Machine <run-ubuntu-frame-in-a-virtual-machine>`.
+- Test in your {ref}`<Desktop Environment <run-ubuntu-frame-in-your-desktop-environment>` or a
+  {ref}`Virtual Machine <run-ubuntu-frame-in-a-virtual-machine>`.
 - Run Ubuntu Frame {ref}`on your target device <run-ubuntu-frame-on-your-device>`.
 - Snap configuration for graphics in {ref}`core26 <the-gpu-2604-snap-interface>`.
 

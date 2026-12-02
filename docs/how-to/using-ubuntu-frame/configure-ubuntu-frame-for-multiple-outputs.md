@@ -12,7 +12,8 @@ This document describes all the available options for using Ubuntu Frame with mu
 
 ## The default
 
-By default Ubuntu Frame will show the same content on all outputs. This works well for the simple case of one application showing one fullscreen window on multiple displays.
+By default Ubuntu Frame will show the same content on all outputs.
+This works well for the simple case of one application showing one fullscreen window on multiple displays.
 
 ![Two displays showing the same content](outputs-default.jpeg)
 
@@ -20,9 +21,13 @@ But sometimes this is not what is wanted, and Ubuntu Frame can do a lot more.
 
 ## The `display` and `display-layouts` configuration options
 
-By setting the `display` configuration option you can control very precisely how multiple outputs are used. However, there's a lot of detail and it may not be obvious how to proceed. Because the configuration depends on the graphics cards and displays attached to your system the first step is to find the configuration for your hardware.
+By setting the `display` configuration option you can control very precisely how multiple outputs are used.
+However, there's a lot of detail and it may not be obvious how to proceed.
+Because the configuration depends on the graphics cards and displays attached to your system the first step is to find the configuration for your
+hardware.
 
-When it starts, Ubuntu Frame will, unless it is already set, populate the `display` configuration. This is the output from one of my test systems:
+When it starts, Ubuntu Frame will, unless it is already set, populate the `display` configuration.
+This is the output from one of my test systems:
 
 ```yaml
 $ snap get ubuntu-frame display
@@ -116,9 +121,12 @@ layouts:
 
 Note that, unless your setup matches mine, the exact details will differ on your system.
 
-This is somewhat verbose, but you can see two `layouts`, the `default` and `side_by_side`. Within each of the `layouts` there are two outputs: `eDP-1` and `HDMI-A-2` and the settings used for the `layout` and a comment explaining the options Ubuntu Frame supports for each of them.
+This is somewhat verbose, but you can see two `layouts`, the `default` and `side_by_side`.
+Within each of the `layouts` there are two outputs:
+`eDP-1` and `HDMI-A-2` and the settings used for the `layout` and a comment explaining the options Ubuntu Frame supports for each of them.
 
-We can switch between these layouts (and any others you add to the `display` configuration) by setting the `display-layout` configuration variable. For example:
+We can switch between these layouts (and any others you add to the `display` configuration) by setting the `display-layout` configuration variable.
+For example:
 
 ```
 snap set ubuntu-frame display-layout=side_by_side
@@ -126,11 +134,14 @@ snap set ubuntu-frame display-layout=side_by_side
 
 ![First display empty, second showing the application](outputs-sidebyside.jpeg)
 
-With these changes the displays are "side by side" and the cursor can be moved from one display to another. You'll also see that the test application is only running on one output. It is possible to assign applications to outputs and we'll discuss that later.
+With these changes the displays are "side by side" and the cursor can be moved from one display to another.
+You'll also see that the test application is only running on one output.
+It is possible to assign applications to outputs and we'll discuss that later.
 
 ## Changing the `display` configuration
 
-I find it easiest to pipe the `display` configuration to a file and make the changes in a text editor and then pass the file content to the configuration option.
+I find it easiest to pipe the `display` configuration to a file and make the changes in a text editor and then pass the file content to the
+configuration option.
 
 First, pipe the above output to a file and, for reference, make a backup of the original:
 
@@ -139,7 +150,11 @@ snap get ubuntu-frame display > my-uf-display-configuration
 cp my-uf-display-configuration{,~original}
 ```
 
-Next edit the file with your editor of choice. Now, I'm going to show changing the scale of `eDP-1` to "2" (which, because it has twice the pixels, makes the "height" of the displays the same) in both layouts. In the `side_by_side` layout it is also necessary to change the position of the `DisplayPort-1` output to match the new logical size of the first output:
+Next edit the file with your editor of choice.
+Now, I'm going to show changing the scale of `eDP-1` to "2" (which, because it has twice the pixels,
+makes the "height" of the displays the same) in both layouts.
+In the `side_by_side` layout it is also necessary to change the position of the `DisplayPort-1` output to match the new logical size of the first
+output:
 
 ```diff
 diff --unified my-uf-display-configuration{~original,}
@@ -186,7 +201,8 @@ snap set ubuntu-frame display="`cat my-uf-display-configuration`"
 
 With the displays "side by side" as described in the previous section it should be possible to install and run an application snap on each output.
 
-To specify which output an application appears on we need to add the snap name to the output within the layout. For example:
+To specify which output an application appears on we need to add the snap name to the output within the layout.
+For example:
 
 ```diff
 $ diff --unified my-uf-display-configuration{~original,}
@@ -257,7 +273,8 @@ There is also a `surface-title` key that can be set, but as windows tend to chan
 This feature is only available from version 243-mir2.21 onward
 ```
 
-Rather than configuring _outputs_, you can configure _displays_, by way of the `displays:` map for each layout. In the startup configuration you'll see a commented-out section like:
+Rather than configuring _outputs_, you can configure _displays_, by way of the `displays:` map for each layout.
+In the startup configuration you'll see a commented-out section like:
 
 ```yaml
     # displays:
@@ -278,9 +295,11 @@ Rather than configuring _outputs_, you can configure _displays_, by way of the `
     #
 ```
 
-You can provide as many of those as needed in your setup, and - for each connected display - the first one in the list, **that exactly matches all given properties**, will be applied.
+You can provide as many of those as needed in your setup, and - for each connected display - the first one in the list,
+**that exactly matches all given properties**, will be applied.
 
-All of those matchers are _optional_, so you could have a configuration matching all displays, selecting the same mode whatever the output they're connected to:
+All of those matchers are _optional_, so you could have a configuration matching all displays,
+selecting the same mode whatever the output they're connected to:
 
 ```yaml
     displays:
@@ -300,7 +319,8 @@ Or, you could change the orientation of a display model you know should be verti
 
 ## A client window spanning outputs
 
-Instead of assigning applications to outputs we can also put both outputs into a group so that one application will appear across them. Still within the `side_by_side` layout we remove the `snap-name` keys that we had in the last section and set `group` to 1:
+Instead of assigning applications to outputs we can also put both outputs into a group so that one application will appear across them.
+Still within the `side_by_side` layout we remove the `snap-name` keys that we had in the last section and set `group` to 1:
 
 ```diff
 $ diff --unified my-uf-display-configuration{~original,}
@@ -348,7 +368,8 @@ Now, Ubuntu Frame treats the "side by side" windows as one large display:
 This feature is only available from version 243-mir2.21 onward
 ```
 
-You can also be in full control over the placement of the clients. With the layout-level `applications:` entry, you can directly place application windows and give them a custom size:
+You can also be in full control over the placement of the clients.
+With the layout-level `applications:` entry, you can directly place application windows and give them a custom size:
 
 ```yaml
 layouts:
@@ -377,15 +398,23 @@ layouts:
 
 Each entry may contain the following keys:
 
-- `snap-name` - name of snap providing this application. Optional (see below).
-- `surface-title` - title of window providing this application. Optional (see below).
-- `position` - the X and Y co-ordinates of the window in logical pixels. Required.
-- `size` - the width and height of the window in logical pixels. Required.
+- `snap-name` - name of snap providing this application.
+  Optional (see below).
+- `surface-title` - title of window providing this application.
+  Optional (see below).
+- `position` - the X and Y co-ordinates of the window in logical pixels.
+  Required.
+- `size` - the width and height of the window in logical pixels.
+  Required.
 
-Either `snap-name` or `surface-title` must be set. Both being set is invalid configuration.
+Either `snap-name` or `surface-title` must be set.
+Both being set is invalid configuration.
 
-Each entry in the configuration is checked if it matches `snap-name` or `surface-title`. If a match occurs, the window is placed in the `position` with the given `size`.
+Each entry in the configuration is checked if it matches `snap-name` or `surface-title`.
+If a match occurs, the window is placed in the `position` with the given `size`.
 
 ![A screenshot of Ubuntu Frame showing three applications laid out in the configured grid](outputs-custom-placement.png)
 
-**Note**: An experimental snapd feature, [parallel installs](https://snapcraft.io/docs/parallel-installs), allows you to run more than one instance of the same snap, configured separately and isolated from each other. That's why the `_two` suffix allows me to run the WPE kiosk twice.
+**Note**: An experimental snapd feature, [parallel installs](https://snapcraft.io/docs/parallel-installs),
+allows you to run more than one instance of the same snap, configured separately and isolated from each other.
+That's why the `_two` suffix allows me to run the WPE kiosk twice.

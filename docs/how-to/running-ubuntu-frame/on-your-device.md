@@ -21,19 +21,24 @@ Follow the instructions to install Ubuntu Core/snapd and ssh into your device.
 
 ## Install Ubuntu Frame
 
-You should now have a command prompt reading something like `<your‑user>@yourdevice:~$`. Now install Ubuntu Frame with the following command:
+You should now have a command prompt reading something like `<your‑user>@yourdevice:~$`.
+Now install Ubuntu Frame with the following command:
 
 ```
 snap install ubuntu-frame
 ```
 
-If you are using Ubuntu Core, you can skip this next step. On other versions of Linux, Ubuntu Frame does not start by default. To change this default run the following command:
+If you are using Ubuntu Core, you can skip this next step.
+On other versions of Linux, Ubuntu Frame does not start by default.
+To change this default run the following command:
 
 ```
 snap set ubuntu-frame daemon=true
 ```
 
-Once Ubuntu Frame starts the display should show a graduated grey screen. This is the default Ubuntu Frame wallpaper. This can be changed using the “config” snap configuration option:
+Once Ubuntu Frame starts the display should show a graduated grey screen.
+This is the default Ubuntu Frame wallpaper.
+This can be changed using the “config” snap configuration option:
 
 ```
 $ snap set ubuntu-frame config="
@@ -42,7 +47,9 @@ wallpaper-bottom=0xdd4814
 "
 ```
 
-The `wallpaper-top` and `wallpaper-bottom` are RGB values. There are a lot of configuration options to control the kiosk display, but they are all set using `config` and `display` (more details in {ref}`the reference <ubuntu-frame-configuration-options>`).
+The `wallpaper-top` and `wallpaper-bottom` are RGB values.
+There are a lot of configuration options to control the kiosk display,
+but they are all set using `config` and `display` (more details in {ref}`the reference <ubuntu-frame-configuration-options>`).
 
 ## Install a web kiosk
 
@@ -52,7 +59,9 @@ Still in your ssh session, install web kiosk:
 snap install wpe-webkit-mir-kiosk
 ```
 
-If you are using Ubuntu Core, you can skip this next step. On other versions of Linux, wpe-webkit-mir-kiosk does not start by default. To change this default run the following command:
+If you are using Ubuntu Core, you can skip this next step.
+On other versions of Linux, wpe-webkit-mir-kiosk does not start by default.
+To change this default run the following command:
 
 ```
 snap connect wpe-webkit-mir-kiosk:wayland
@@ -72,4 +81,5 @@ This will show the Mir Server website.
 
 ## Next steps
 
-For more detail about running and configuring Ubuntu Frame, and for resources to help build your own snaps to work with it see {ref}`the reference <ubuntu-frame-configuration-options>`.
+For more detail about running and configuring Ubuntu Frame,
+and for resources to help build your own snaps to work with it see {ref}`the reference <ubuntu-frame-configuration-options>`.

@@ -10,23 +10,36 @@ myst:
 
 ## The issue
 
-On "desktop" Linux installations there are limited options for the graphics stack, and most systems will run with the "open" Mesa graphics drivers and/or Nvidia drivers.
+On "desktop" Linux installations there are limited options for the graphics stack,
+and most systems will run with the "open" Mesa graphics drivers and/or Nvidia drivers.
 
-The IoT world is a bit more varied, often with device specific drivers provided by the board manufacturer. [Ubuntu Frame](https://snapcraft.io/ubuntu-frame) is designed to work with graphics stacks that provide KMS, `libgbm` and an EGL supporting [EGL_WL_bind_wayland_display](https://registry.khronos.org/EGL/extensions/WL/EGL_WL_bind_wayland_display.txt).
+The IoT world is a bit more varied, often with device specific drivers provided by the board manufacturer.
+[Ubuntu Frame](https://snapcraft.io/ubuntu-frame) is designed to work with graphics stacks that provide KMS,
+`libgbm` and an EGL supporting [EGL_WL_bind_wayland_display](https://registry.khronos.org/EGL/extensions/WL/EGL_WL_bind_wayland_display.txt).
 
-It does this by using a Snap "content interface", {ref}`gpu-2604 <the-gpu-2604-snap-interface>`, that allows alternative drivers providing the facilities to be used. By default, [Ubuntu Frame](https://snapcraft.io/ubuntu-frame) will use the [mesa-2604](https://snapcraft.io/mesa-2604) implementation of this interface which provides the Mesa drivers from the Ubuntu 26.04LTS Archive.
+It does this by using a Snap "content interface", {ref}`gpu-2604 <the-gpu-2604-snap-interface>`,
+that allows alternative drivers providing the facilities to be used.
+By default,
+[Ubuntu Frame](https://snapcraft.io/ubuntu-frame) will use the [mesa-2604](https://snapcraft.io/mesa-2604) implementation of this interface which
+provides the Mesa drivers from the Ubuntu 26.04LTS Archive.
 
 ## The example
 
-The default provider can be overridden in a number of ways. Manufacturers will ideally do this through a brand store; but, it can also be done "by hand" on a device and that's what we will describe here.
+The default provider can be overridden in a number of ways.
+Manufacturers will ideally do this through a brand store; but, it can also be done "by hand" on a device and that's what we will describe here.
 
-First we need an alternative `gpu-2604` provider. As you won't have access to a brand store we will use a parallel installation of a backport of a more recent version of Mesa, which serves the purpose of illustrating this functionality.
+First we need an alternative `gpu-2604` provider.
+As you won't have access to a brand store we will use a parallel installation of a backport of a more recent version of Mesa,
+which serves the purpose of illustrating this functionality.
 
-Packaging graphics drivers as a snap isn't something we discuss here. There's details of the requirements in {ref}`The gpu-2604 Snap interface <the-gpu-2604-snap-interface>`, and the [mesa-2604](https://snapcraft.io/mesa-2604) snap can be used as a reference example.
+Packaging graphics drivers as a snap isn't something we discuss here.
+There's details of the requirements in {ref}`The gpu-2604 Snap interface <the-gpu-2604-snap-interface>`,
+and the [mesa-2604](https://snapcraft.io/mesa-2604) snap can be used as a reference example.
 
 ## Setup
 
-For this example, I'm going to show the steps using a desktop Linux installation. If you are working on an Ubuntu Core device it is actually simpler as the snaps involved will be running automatically.
+For this example, I'm going to show the steps using a desktop Linux installation.
+If you are working on an Ubuntu Core device it is actually simpler as the snaps involved will be running automatically.
 
 First install the following:
 

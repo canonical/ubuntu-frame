@@ -28,9 +28,11 @@ There are four snap configuration options:
 
 ### `daemon`
 
-This controls the `ubuntu-frame.daemon` process. If `daemon=true` then the daemon runs and *takes control of the display on your computer*, otherwise the daemon is disabled.
+This controls the `ubuntu-frame.daemon` process.
+If `daemon=true` then the daemon runs and *takes control of the display on your computer*, otherwise the daemon is disabled.
 
-On a default installation `daemon` is only set to `true` on Ubuntu Core systems. But can be set to `true` either manually or from a gadget snap.
+On a default installation `daemon` is only set to `true` on Ubuntu Core systems.
+But can be set to `true` either manually or from a gadget snap.
 
 You can see the value of this using the following command:
 
@@ -54,9 +56,13 @@ This feature is only available on **Intel**, **AMD** and **ARM64** systems
 This feature is only available from Frame version **187** onward
 ```
 
-This controls whether a side bar application switcher ("Launcher" from Unity Desktop design) is displayed. The launcher is configured as a JSON object with `head`, `body` and `tail` arrays; it is active when any array is non-empty.
+This controls whether a side bar application switcher ("Launcher" from Unity Desktop design) is displayed.
+The launcher is configured as a JSON object with `head`, `body` and `tail` arrays; it is active when any array is non-empty.
 
-The arrays are rendered at the top (`head`), middle (`body`) and bottom (`tail`) of the sidebar. `head` and `tail` items remain static (pinned to the top and bottom respectively), while `body` items occupy the remaining space and scroll as a group when they overflow it. Each array is an ordered list of item IDs:
+The arrays are rendered at the top (`head`), middle (`body`) and bottom (`tail`) of the sidebar.
+`head` and `tail` items remain static (pinned to the top and bottom respectively),
+while `body` items occupy the remaining space and scroll as a group when they overflow it.
+Each array is an ordered list of item IDs:
 
 | ID              | Description                                              |
 | --------------- | -------------------------------------------------------- |
@@ -80,7 +86,8 @@ $ snap connect ubuntu-frame:desktop-launch
 $ snap set ubuntu-frame 'launcher={"head":[],"body":["running"],"tail":[]}'
 ```
 
-Make sure that the applications you want to run are annotated with metadata and icons appropriately, see Snapcraft's {ref}`snapcraft:how-to-configure-package-information` documentation to get your app icons to display.
+Make sure that the applications you want to run are annotated with metadata and icons appropriately,
+see Snapcraft's {ref}`snapcraft:how-to-configure-package-information` documentation to get your app icons to display.
 
 ```{tip}
 Since version **211**, you can use `Mir` or `UbuntuFrame` in [`OnlyShowIn=` and `NotShowIn=`](https://specifications.freedesktop.org/desktop-entry-spec/latest/recognized-keys.html) to control visibility of the icon on different environments. This is useful to hide the daemon app in snaps that are also useful outside of the Frame ecosystem.
@@ -104,7 +111,9 @@ $ snap set ubuntu-frame 'launcher={"head":[],"body":[],"tail":[]}'
 
 ### `config`
 
-This provides a way to modify the Frame configuration file. Every time the option is set the provided config is merged with the default config and written to the file. The default file looks like this:
+This provides a way to modify the Frame configuration file.
+Every time the option is set the provided config is merged with the default config and written to the file.
+The default file looks like this:
 
 ```bash
 $ cat /var/snap/ubuntu-frame/current/frame.config
@@ -159,7 +168,8 @@ A full list of the current configuration options supported by `ubuntu-frame` can
 
 ### `display`
 
-This option provides a way to modify the display configuration for Ubuntu Frame, which is used to set the properties of the outputs and the placement of applications.
+This option provides a way to modify the display configuration for Ubuntu Frame,
+which is used to set the properties of the outputs and the placement of applications.
 
 The current display configuration can be read using `snap get ubuntu-frame display`.
 If no display configuration was previously set an automatically generated configuration is used.
@@ -332,4 +342,7 @@ night
 
 ```
 
-You might notice that the options are described as "command-line options", and they also can be supplied that way when running the snap from the command-line (and not as a daemon). That can be a convenient way of testing their effect. (See {ref}`run-ubuntu-frame-in-your-desktop-environment` for an example).
+You might notice that the options are described as "command-line options",
+and they also can be supplied that way when running the snap from the command-line (and not as a daemon).
+That can be a convenient way of testing their effect.
+(See {ref}`run-ubuntu-frame-in-your-desktop-environment` for an example).

@@ -30,13 +30,18 @@ wayland                ubuntu-frame:wayplug                -                    
 x11                    ubuntu-frame:x11                    :x11                                  -
 ```
 
-The above is the default set of connections upon installation. It serves the default use case of Frame running as a system service. You can change the connections through {ref}`a gadget snap <configuring-ubuntu-frame-through-a-gadget-snap>` or manually:
+The above is the default set of connections upon installation.
+It serves the default use case of Frame running as a system service.
+You can change the connections through {ref}`a gadget snap <configuring-ubuntu-frame-through-a-gadget-snap>` or manually:
 
 ```
 sudo snap connect ubuntu-frame:login-session-control
 ```
 
-The `wayland` connection will be automatic if Frame is the only provider of the slot. On Classic systems this slot is provided by snapd, so upon installing a snap that has a `plugs: [wayland]`, a manual connection (to any `wayland` slot). The same applies if you have multiple snaps that have `slots: [wayland]` installed on a Core system:
+The `wayland` connection will be automatic if Frame is the only provider of the slot.
+On Classic systems this slot is provided by snapd, so upon installing a snap that has a `plugs: [wayland]`,
+a manual connection (to any `wayland` slot).
+The same applies if you have multiple snaps that have `slots: [wayland]` installed on a Core system:
 
 ```
 sudo snap connect <snap>:wayland

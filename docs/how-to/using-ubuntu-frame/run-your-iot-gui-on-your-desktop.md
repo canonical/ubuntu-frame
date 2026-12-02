@@ -8,9 +8,12 @@ myst:
 
 # How to run your IoT GUI on your desktop
 
-When developing things it is nice to have all your familiar development tools to hand. And the same is true when snapping applications to run on [Ubuntu Frame](https://snapcraft.io/ubuntu-frame).
+When developing things it is nice to have all your familiar development tools to hand.
+And the same is true when snapping applications to run on [Ubuntu Frame](https://snapcraft.io/ubuntu-frame).
 
-Instead of running everything on an Ubuntu Core device and having to use ssh only to miss some key development tool; Or having to switch to another VT on your development machine and have processes you're trying to use suspend; Or trying to find another laptop to ssh into your own machine... wouldn't it be nice to simply have Ubuntu Frame running on a window on your desktop?
+Instead of running everything on an Ubuntu Core device and having to use ssh only to miss some key development tool;
+Or having to switch to another VT on your development machine and have processes you're trying to use suspend;
+Or trying to find another laptop to ssh into your own machine... wouldn't it be nice to simply have Ubuntu Frame running on a window on your desktop?
 
 ![image|690x388](61cc9ea2639b30c91169b8c70970fa84dd72e7f0.jpeg)
 
@@ -18,7 +21,8 @@ It is as easy as 1, 2, 3...
 
 ## 0. Install your snap
 
-We'll use `wpe-webkit-mir-kiosk` as an example here, but you can use your own snap, or a different one from the store. The only requirement is that it is intended as a IoT GUI as snaps intended for desktop use may work differently.
+We'll use `wpe-webkit-mir-kiosk` as an example here, but you can use your own snap, or a different one from the store.
+The only requirement is that it is intended as a IoT GUI as snaps intended for desktop use may work differently.
 
 ```
 snap install wpe-webkit-mir-kiosk
@@ -39,7 +43,8 @@ snap install frame-it --classic
 > - `frame-it.shell` will run Ubuntu Frame using the `shell-app` option
 > - `sudo frame-it.root-on-x11` will run Ubuntu Frame as root using X11
 >
-> When `shell-app` is set a login shell is provided from the greeter: Logging into "frame-it" will run Ubuntu Frame using the `shell-app` option as a user session
+> When `shell-app` is set a login shell is provided from the greeter:
+> Logging into "frame-it" will run Ubuntu Frame using the `shell-app` option as a user session
 
 ## 2. Run frame-it.check
 
@@ -54,7 +59,8 @@ Checking: shell-app option (needed for frame-it.shell and to run a login shell)
   snap set frame-it shell-app=...
 ```
 
-If you don't have Ubuntu Frame installed already, Frame-it will prompt you with the commands to install it. Ignore any "WARNING" messages about `shell-app` for now as that's an advanced feature we don't need.
+If you don't have Ubuntu Frame installed already, Frame-it will prompt you with the commands to install it.
+Ignore any "WARNING" messages about `shell-app` for now as that's an advanced feature we don't need.
 
 ## 3. `frame-it` "your IoT GUI"
 
@@ -62,7 +68,8 @@ There are two ways you can use Frame-it to run your application.
 
 ### 3.1 `frame-it`
 
-The first simply runs it as the current user (and can also be used for non-snapped applications that use Wayland). This doesn't test everything that might need testing on an IoT device, but is more convenient for tests of your UI.
+The first simply runs it as the current user (and can also be used for non-snapped applications that use Wayland).
+This doesn't test everything that might need testing on an IoT device, but is more convenient for tests of your UI.
 
 ```
 frame-it snap run wpe-webkit-mir-kiosk.cog
@@ -74,7 +81,8 @@ frame-it snap run wpe-webkit-mir-kiosk.cog
 
 ### 3.2 Running your "daemon"
 
-Normally, when deployed on an IoT device your snap will run as a daemon (which makes the user "root", not your current user). To test this mode of operation we need to run Ubuntu Frame as root, and start the daemon for your snap.
+Normally, when deployed on an IoT device your snap will run as a daemon (which makes the user "root", not your current user).
+To test this mode of operation we need to run Ubuntu Frame as root, and start the daemon for your snap.
 
 Running Ubuntu Frame as root requires running one of the Frame-it scripts as root:
 
@@ -84,7 +92,8 @@ sudo frame-it.root-on-x11
 
 ![image|690x388](e9bb7ff0cf4efa76589bcbeaa2d87131d18aaf52.png)
 
-Running your snap's daemon may take a couple of commands. Many IoT GUI snaps don't try to run their daemons by default unless installed on Ubuntu Core and use a `daemon` configuration option to control this.
+Running your snap's daemon may take a couple of commands.
+Many IoT GUI snaps don't try to run their daemons by default unless installed on Ubuntu Core and use a `daemon` configuration option to control this.
 
 ```
 snap set wpe-webkit-mir-kiosk daemon=true
@@ -97,7 +106,8 @@ snap restart wpe-webkit-mir-kiosk.daemon
 
 ## And that's it!
 
-*Note: Not all snaps need the* `sudo snap set mir-kiosk-apps daemon=true` *command, but snaps packaged using mir-kiosk-snap-launch (and run-daemon) default to not running the daemon when not on Ubuntu Core.*
+*Note: Not all snaps need the* `sudo snap set mir-kiosk-apps daemon=true`
+*command, but snaps packaged using mir-kiosk-snap-launch (and run-daemon) default to not running the daemon when not on Ubuntu Core.*
 
 ______________________________________________________________________
 

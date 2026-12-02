@@ -12,7 +12,9 @@ This document explains how to migrate from the legacy mir-kiosk display server t
 
 ______________________________________________________________________
 
-[Ubuntu Frame](https://mir-server.io/ubuntu-frame/) is the recommended way to enable embedded graphics on Ubuntu Core. It replaces mir-kiosk and provides an improved experience. New features will only be added to Ubuntu Frame, while mir-kiosk will remain maintained until we can decommission it.
+[Ubuntu Frame](https://mir-server.io/ubuntu-frame/) is the recommended way to enable embedded graphics on Ubuntu Core.
+It replaces mir-kiosk and provides an improved experience.
+New features will only be added to Ubuntu Frame, while mir-kiosk will remain maintained until we can decommission it.
 
 Some existing improvements are:
 
@@ -22,7 +24,9 @@ Some existing improvements are:
 1. `idle-timeout` option for power saving
 1. A `ubuntu-frame.screenshot` utility
 
-Ubuntu Frame was announced in October 2021, so it is already a true and proven solution. Your migration from mir-kiosk should be planned as soon as possible. This document aims to help you migrate to the new solution as a drop-in replacement.
+Ubuntu Frame was announced in October 2021, so it is already a true and proven solution.
+Your migration from mir-kiosk should be planned as soon as possible.
+This document aims to help you migrate to the new solution as a drop-in replacement.
 
 ## Update an existing installation
 
@@ -48,7 +52,8 @@ snap connect <your-application>:wayland ubuntu-frame
 snap restart <your-application>
 ```
 
-Below is a handy script that you can run on your target, optionally passing your application name as argument. If anything goes wrong, it will try and bring back mir-kiosk.
+Below is a handy script that you can run on your target, optionally passing your application name as argument.
+If anything goes wrong, it will try and bring back mir-kiosk.
 
 ```shell
 #!/bin/bash
@@ -90,7 +95,9 @@ fi
 
 ## Use a custom image
 
-If you used a custom model and image, you just need to replace mir-kiosk with ubuntu-frame in your model assertion and provide your configuration options in the new format. An example config looked like follows:
+If you used a custom model and image,
+you just need to replace mir-kiosk with ubuntu-frame in your model assertion and provide your configuration options in the new format.
+An example config looked like follows:
 
 ```yaml
 defaults:
@@ -127,4 +134,7 @@ defaults:
               # ...
 ```
 
-A big benefit of Ubuntu Frame over mir-kiosk is that under the `config` key you can provide any of the {ref}`supported Ubuntu Frame options <ubuntu-frame-configuration-options>`, which previously required a much more complex approach with preparation scripts. You can now build the new image / model and deploy it to the device or proceed with a remodel.
+A big benefit of Ubuntu Frame over mir-kiosk is that under the `config` key you can provide any of the
+{ref}`supported Ubuntu Frame options <ubuntu-frame-configuration-options>`,
+which previously required a much more complex approach with preparation scripts.
+You can now build the new image / model and deploy it to the device or proceed with a remodel.

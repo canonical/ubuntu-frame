@@ -12,7 +12,9 @@ This document describes how to use the remote assistance function in Ubuntu Fram
 
 ## The `ubuntu-frame-vnc` snap
 
-The remote assistance feature of Ubuntu Frame is provided by [the ubuntu-frame-vnc snap](https://snapcraft.io/ubuntu-frame-vnc). This needs to run on the same device as Ubuntu Frame and, under the hood, it uses [wayvnc](https://github.com/any1/wayvnc) built and configured to work with Ubuntu Frame.
+The remote assistance feature of Ubuntu Frame is provided by [the ubuntu-frame-vnc snap](https://snapcraft.io/ubuntu-frame-vnc).
+This needs to run on the same device as Ubuntu Frame and, under the hood,
+it uses [wayvnc](https://github.com/any1/wayvnc) built and configured to work with Ubuntu Frame.
 
 You can install the snap:
 
@@ -22,7 +24,8 @@ snap install ubuntu-frame-vnc
 
 ### Using as a daemon
 
-The default on Ubuntu Core, using as a daemon allows you to always have the remote access enabled. To turn the daemon feature on or off, use:
+The default on Ubuntu Core, using as a daemon allows you to always have the remote access enabled.
+To turn the daemon feature on or off, use:
 
 ```
 $ sudo snap set ubuntu-frame-vnc daemon=true
@@ -39,7 +42,8 @@ $ ubuntu-frame-vnc
 # Ctrl+C to stop
 ```
 
-**NB**: If you're running Frame on a Wayland desktop, by default this will try and connect to your desktop rather than Frame. For example, the symptom might be:
+**NB**: If you're running Frame on a Wayland desktop, by default this will try and connect to your desktop rather than Frame.
+For example, the symptom might be:
 
 ```
 $ ubuntu-frame-vnc
@@ -58,7 +62,9 @@ $ WAYLAND_DISPLAY=wayland-99 ubuntu-frame-vnc
 
 ## Authentication
 
-To improve security of the connection, you can configure the daemon to require a username and password - it's recommended to use `read -s` to avoid the password getting into your shell history:
+To improve security of the connection,
+you can configure the daemon to require a username and password - it's recommended to use `read -s` to avoid the password getting into your shell
+history:
 
 ```
 $ snap set ubuntu-frame-vnc username=user password=$( read -s P; echo P )
@@ -79,9 +85,11 @@ snap set ubuntu-frame-vnc username= password=
 
 ## Remote access
 
-Rather than expose an extra attack surface, `ubuntu-frame-vnc` is configured to only listen on `localhost`, on port 5900 (the default VNC port). It is up to the operator to expose it securely to the outside or provide other means of access.
+Rather than expose an extra attack surface, `ubuntu-frame-vnc` is configured to only listen on `localhost`, on port 5900 (the default VNC port).
+It is up to the operator to expose it securely to the outside or provide other means of access.
 
-SSH port forwarding is a common approach. On your host, issue:
+SSH port forwarding is a common approach.
+On your host, issue:
 
 ```
 ssh -L 5900:localhost:5900 <user>@<hostname>
@@ -91,7 +99,8 @@ You will then be able to connect to `localhost` with any VNC client running on y
 
 ______________________________________________________________________
 
-Here is the same, wrapped in an [example](https://github.com/AlanGriffiths/frame-it/blob/master/frame-it/frame-it-vnc) using the `frame-it` snap and `gvncviewer`:
+Here is the same,
+wrapped in an [example](https://github.com/AlanGriffiths/frame-it/blob/master/frame-it/frame-it-vnc) using the `frame-it` snap and `gvncviewer`:
 
 ```
 $ sudo snap install frame-it
@@ -115,8 +124,10 @@ The following VNC client software was tested against this:
 
 When things don't work as expected, the general rules apply when debugging snaps.
 
-The first place to look would be `snap logs ubuntu-frame-vnc`. Use `-n <number>` to see more history.
+The first place to look would be `snap logs ubuntu-frame-vnc`.
+Use `-n <number>` to see more history.
 
-You can also use `[sudo] snap run --shell ubuntu-frame-vnc` to get into the environment of the VNC server and poke around. Use `${SNAP}/usr/local/bin/wayvnc` to run it, and provide configuration options, like `--log-level trace` to get more information.
+You can also use `[sudo] snap run --shell ubuntu-frame-vnc` to get into the environment of the VNC server and poke around.
+Use `${SNAP}/usr/local/bin/wayvnc` to run it, and provide configuration options, like `--log-level trace` to get more information.
 
 Please file any issues you find, with as much context as possible, on [the GitHub page](https://github.com/canonical/ubuntu-frame-vnc/issues).

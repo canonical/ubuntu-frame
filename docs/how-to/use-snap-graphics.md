@@ -10,34 +10,45 @@ myst:
 
 # How to use graphics in snaps
 
-This document describes how to use the Snap interfaces supplying graphics drivers, what the requirements are to create a content provider snap, and the design of the interface.
+This document describes how to use the Snap interfaces supplying graphics drivers, what the requirements are to create a content provider snap,
+and the design of the interface.
 
 ## The basics
 
-Snaps are software packages that are meant to bring all of their dependencies along. But to support graphical applications, userspace drivers matching the hardware used, and sometimes the kernel, are necessary. What's more, those drivers on some systems are not available as open source, or even at all - outside of commercial engagements. This makes it impractical, or even impossible, to have application snaps ship drivers supporting the breadth of graphics hardware available.
+Snaps are software packages that are meant to bring all of their dependencies along.
+But to support graphical applications, userspace drivers matching the hardware used, and sometimes the kernel, are necessary.
+What's more, those drivers on some systems are not available as open source, or even at all - outside of commercial engagements.
+This makes it impractical, or even impossible, to have application snaps ship drivers supporting the breadth of graphics hardware available.
 
-The long-term solution is for SnapD (the daemon managing snaps on your system) to have explicit support for this, and other hardware-specific pieces of software (kernel modules, firmware, udev rules etc.). While this is being worked on, we've designed a content interface that allows application snaps to use the graphics hardware by providing the userspace drivers and environment in a content snap.
+The long-term solution is for SnapD (the daemon managing snaps on your system) to have explicit support for this,
+and other hardware-specific pieces of software (kernel modules, firmware, udev rules etc.).
+While this is being worked on,
+we've designed a content interface that allows application snaps to use the graphics hardware by providing the userspace drivers and environment in a
+content snap.
 
 This interface is the recommended way to provide userspace graphics drivers to confined snaps.
 
 ## Consuming the interface
 
-This section explains how graphical application snaps can consume this interface to enable graphics acceleration. We maintain a set of helpers that are the easiest to use, but if you have specific reasons, we also detail how to consume the provided userspace in your application snap.
+This section explains how graphical application snaps can consume this interface to enable graphics acceleration.
+We maintain a set of helpers that are the easiest to use, but if you have specific reasons,
+we also detail how to consume the provided userspace in your application snap.
 
 ### Using the helpers provided
 
-The simplest way to enable your snap to consume the interface are the helpers we maintain in [gpu-snap](https://github.com/canonical/gpu-snap) repository.
+The simplest way to enable your snap to consume the interface are the helpers we maintain in [gpu-snap](https://github.com/canonical/gpu-snap)
+repository.
 
 There's just a few things you have to do in your `snap/snapcraft.yaml` to make use of it:
 
-:::\{warning}
-A lot of these parts doesn't need to be done when you're using the following extensions:
+:::\{warning} A lot of these parts doesn't need to be done when you're using the following extensions:
 
 - `gnome`
 - `kde-neon-6`
 - `kde-neon-qt6`
 
-Except step 4, these extensions will set up all the other steps for your snap. You can check that out using this command:
+Except step 4, these extensions will set up all the other steps for your snap.
+You can check that out using this command:
 
 ```bash
 snapcraft expand-extensions
@@ -79,7 +90,8 @@ Please check out the code for your specific extension [here](https://github.com/
 
 {#gpu-2604-cleanup}
 
-1. use [`bin/gpu-2604-cleanup`](https://github.com/canonical/gpu-snap/blob/main/bin/gpu-2604-cleanup) after priming any staged packages to avoid shipping any libraries already provided by the `gpu-2604` providers:
+1. use [`bin/gpu-2604-cleanup`](https://github.com/canonical/gpu-snap/blob/main/bin/gpu-2604-cleanup) after priming any staged packages to avoid
+   shipping any libraries already provided by the `gpu-2604` providers:
 
    ```yaml
    parts:
@@ -107,7 +119,8 @@ Please check out the code for your specific extension [here](https://github.com/
            ${CRAFT_PART_SRC}/bin/gpu-2604-cleanup mesa-2604
    ```
 
-Your snap, when installed, will pull in the default [`mesa-2604`](https://snapcraft.io/mesa-2604) provider, which supports a wide range of hardware. It also supports Nvidia drivers installed on your host system.
+Your snap, when installed, will pull in the default [`mesa-2604`](https://snapcraft.io/mesa-2604) provider, which supports a wide range of hardware.
+It also supports Nvidia drivers installed on your host system.
 
 ### Migrating from `graphics-core20`
 
@@ -151,8 +164,10 @@ If, for whatever reason, you don't want to use the helpers, here is a descriptio
 
 1. connect [the `gpu-2604` interface](#gpu-2604-plug).
 1. lay out [the X11 paths](#gpu-2604-x11-layouts), if needed.
-1. wrap your apps with `<target>/bin/gpu-2604-provider-wrapper`. This script, coming from the provider side, is what sets up all the environment - paths to the libraries, drivers and any supporting files.
-1. remove any libraries that are provided by the content providers (see {ref}`below <libraries-shipped>` for a list). _If_ you need to provide your own versions of any of those, you need to make sure they are ABI-compatible with Ubuntu 26.04.
+1. wrap your apps with `<target>/bin/gpu-2604-provider-wrapper`.
+   This script, coming from the provider side, is what sets up all the environment - paths to the libraries, drivers and any supporting files.
+1. remove any libraries that are provided by the content providers (see {ref}`below <libraries-shipped>` for a list).
+   _If_ you need to provide your own versions of any of those, you need to make sure they are ABI-compatible with Ubuntu 26.04.
 
 ## Creating a provider snap
 
@@ -166,23 +181,30 @@ The requirements for a snap providing the content are purposefully quite simple:
 
    exec "$@"
    ```
-1. it should support (include, in Ubuntu 26.04 ABI-compatible versions, and ensure the application can find them) as many of the {ref}`supported API <supported-apis>` libraries (and their dependencies) as possible/applicable
+1. it should support (include, in Ubuntu 26.04 ABI-compatible versions,
+   and ensure the application can find them) as many of the {ref}`supported API <supported-apis>` libraries (and their dependencies) as
+   possible/applicable
 1. if your provider supports X11:
    - provide the `usr/share/X11/XErrorDB` content source with the appropriate assets
 1. optionally, if there are Mir-specific workarounds required:
    - provide the `mir-quirks` content source, with any options needed.
 
-The rest is left to the author of the provider snap. The default provider - [mesa-2604](https://github.com/canonical/mesa-2604) - is a good reference.
+The rest is left to the author of the provider snap.
+The default provider - [mesa-2604](https://github.com/canonical/mesa-2604) - is a good reference.
 
 ### Multi-architecture providers
 
-In some cases, it may be desirable to include libraries for more than one architecture. The main use case would be supporting software for legacy architectures running on newer hardware that supports the legacy architecture (e.g. i386 on amd64, armhf on arm64). The default providers implement that for the amd64 architecture.
+In some cases, it may be desirable to include libraries for more than one architecture.
+The main use case would be supporting software for legacy architectures running on newer hardware that supports the legacy architecture (e.g. i386 on
+amd64, armhf on arm64).
+The default providers implement that for the amd64 architecture.
 
 The requirements remain as above - your wrapper needs to extend the environment for the additional architecture supported.
 
 ### Testing your provider snap
 
-The [graphics-test-tools](https://snapcraft.io/graphics-test-tools) set of utilities will help you determine how well your provider works. Install and connect it to your provider and run to see what is supported and how well:
+The [graphics-test-tools](https://snapcraft.io/graphics-test-tools) set of utilities will help you determine how well your provider works.
+Install and connect it to your provider and run to see what is supported and how well:
 
 ```shell
 $ sudo snap install graphics-test-tools --channel 26/stable

@@ -17,7 +17,8 @@ To get started, the easiest thing you can do with it is to {ref}`run a secure we
 
 ## Integrating your own application
 
-For a more involved tutorial on deploying your graphical application using Wayland, check out our {ref}`developer tutorial <tutorial-deploy-graphical-application>`.
+For a more involved tutorial on deploying your graphical application using Wayland,
+check out our {ref}`developer tutorial <tutorial-deploy-graphical-application>`.
 
 ```{toctree}
 ---
