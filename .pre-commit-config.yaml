@@ -24,12 +24,24 @@ repos:
   rev: 2d496dbc18e31b83a1596685347ffe0b6041daf0  # frozen: 1.0.0
   hooks:
   - id: mdformat
+    args:
+    - --wrap
+    - keep
     additional_dependencies:
     - mdformat-black
     - mdformat-beautysh
     - mdformat-gfm
     - mdformat-myst
     - setuptools # Necessary until beautysh fix their stuff, see: https://github.com/hukkin/mdformat/issues/442
+
+- repo: https://github.com/TurtleTech-ehf/snapper
+  rev: 8981607b484dd123b5e4bec00dd6415e5725aff9  # frozen: v0.11.10
+  hooks:
+  - id: snapper
+    files: \.md$
+    args:
+    - --max-width=150
+    - --clause-breaks
 
 - repo: https://github.com/jackdewinter/pymarkdown
   rev: 6d3c1b70d44ea2202b23552af93aca3b5017ee83  # frozen: v0.9.36
