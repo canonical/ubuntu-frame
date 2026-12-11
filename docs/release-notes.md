@@ -31,7 +31,7 @@ Each entry also lists the Mir version included in that snap.
 hidden:
 ---
 release-notes/frame598-mir2-32-0
-release-notes/snap553-mir2-31-0
+release-notes/frame553-mir2-31-0
 release-notes/snap457-mir2-26-0
 release-notes/snap406-mir2-25-2
 release-notes/snap393-mir2-23-0

@@ -5,4 +5,4 @@
 # Paths must be represented as source files relative to the root of the docs directory.
 # The old path must be a file that doesn"t exist in the source. The current path must be
 # a file that does exist in the source.
-release-notes/snap553-mir2-31-0 release-notes/frame553-mir-2-32-0
+release-notes/snap553-mir2-31-0 release-notes/frame553-mir2-31-0

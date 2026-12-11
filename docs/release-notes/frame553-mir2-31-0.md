@@ -2,7 +2,7 @@
 
 ## 7 October 2026
 
-These release notes cover new features and changes in Ubuntu Frame version `snap553-mir2-31-0`.
+These release notes cover new features and changes in Ubuntu Frame version `frame553-mir2-31-0`.
 
 All Ubuntu Frame releases are designated as long-term support release within a track.
 This means it will continue to receive security updates and critical bug fixes for five years.
@@ -13,7 +13,7 @@ With an Ubuntu Pro subscription, access to ESM (Expanded Security Maintenance) u
 For development and testing purposes, a machine or VM with a minimum of 1GB RAM is required.
 In production, at least 2GB RAM is recommended.
 
-## What’s new in Ubuntu Frame version<br />`snap553-mir2-31-0`
+## What’s new in Ubuntu Frame version<br />`frame553-mir2-31-0`
 
 ### HDMI-CEC display control
 
