@@ -6,7 +6,8 @@ This page lists notable changes in Ubuntu Frame releases.
 
 ## Latest release
 
-- {doc}`release-notes/snap553-mir2-31-0` (in development)
+- {doc}`release-notes/frame598-mir2-32-0`
+- {doc}`release-notes/frame553-mir2-31-0`
 
 ## `24` track releases
 
@@ -20,15 +21,16 @@ This page lists notable changes in Ubuntu Frame releases.
 Ubuntu Frame releases are identified by the commit count for the snap source definition.
 Each entry also lists the Mir version included in that snap.
 
-| Identifier        | Example               | Signifies                                             |
-| ----------------- | --------------------- | ----------------------------------------------------- |
-| Snap commit count | snap**457**-mir2.26.0 | The commit count for the snap source definition.      |
-| Mir version       | snap457-mir**2.26.0** | The version of Mir included in the Ubuntu Frame snap. |
+| Identifier        | Example                | Signifies                                             |
+| ----------------- | ---------------------- | ----------------------------------------------------- |
+| Snap commit count | frame**598**-mir2.32.0 | The commit count for the snap source definition.      |
+| Mir version       | frame598-mir**2.32.0** | The version of Mir included in the Ubuntu Frame snap. |
 
 ```{toctree}
 ---
 hidden:
 ---
+release-notes/frame598-mir2-32-0
 release-notes/snap553-mir2-31-0
 release-notes/snap457-mir2-26-0
 release-notes/snap406-mir2-25-2
