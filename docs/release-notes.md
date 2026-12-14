@@ -7,14 +7,10 @@ This page lists notable changes in Ubuntu Frame releases.
 ## Latest release
 
 - {doc}`release-notes/frame598-mir2-32-0`
+
+## Past releases
+
 - {doc}`release-notes/frame553-mir2-31-0`
-
-## `24` track releases
-
-- {doc}`release-notes/snap457-mir2-26-0`
-- {doc}`release-notes/snap406-mir2-25-2`
-- {doc}`release-notes/snap393-mir2-23-0`
-- {doc}`release-notes/snap211-mir2-20-1`
 
 ## Release versioning
 
@@ -32,8 +28,5 @@ hidden:
 ---
 release-notes/frame598-mir2-32-0
 release-notes/frame553-mir2-31-0
-release-notes/snap457-mir2-26-0
-release-notes/snap406-mir2-25-2
-release-notes/snap393-mir2-23-0
-release-notes/snap211-mir2-20-1
+24 track <https://ubuntu.com/frame/docs/24/release-notes>
 ```
